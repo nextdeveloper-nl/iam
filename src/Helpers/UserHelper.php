@@ -287,6 +287,21 @@ class UserHelper
     }
 
     /**
+     * Returns the accounts the user can switch into. Customer accounts the user is attached to only as a
+     * success manager are left out, see AccountsService::successManagerOnlyAccountIds().
+     *
+     * @param Users $user
+     * @return \Illuminate\Support\Collection
+     */
+    public static function switchableAccounts(?Users $user = null, ?AccountsQueryFilter $filter = null): \Illuminate\Support\Collection
+    {
+        if ($user == null)
+            $user = self::me();
+
+        return AccountsService::switchableAccounts($user, $filter ? $filter->filters() : null);
+    }
+
+    /**
      * @throws CannotFindUserException
      */
     public static function masterAccount(?Users $user = null, $createAccount = false): ?Accounts
@@ -402,7 +417,8 @@ class UserHelper
     }
 
     /**
-     * Switches the accounts to the given account, if the user is a member of that account
+     * Switches the accounts to the given account, if the user is a member of that account. When the account is
+     * not one the user can switch into, nothing changes and the current account is returned.
      *
      * @param Accounts $account
      * @return Accounts
@@ -414,11 +430,13 @@ class UserHelper
 
         $me = self::me();
 
-        $teams = UserHelper::allAccounts($me);;
+        //  Only accounts the user can switch into. A customer account the user is linked to only as a success
+        //  manager is refused, otherwise the default roles below would make them a regular member of it.
+        $teams = UserHelper::switchableAccounts($me);
         $isInTeam = false;
 
         foreach ($teams as $team) {
-            if ($account->id == $team->id) {
+            if ($account && $account->id == $team->iam_account_id) {
                 $isInTeam = true;
             }
         }
