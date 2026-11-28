@@ -354,6 +354,57 @@ class AccountsService extends AbstractAccountsService
     }
 
     /**
+     * The ids of the accounts the user is linked to only as a success manager: they hold nothing but
+     * *-success-manager roles there and do not own the account. Such a membership exists so the scoped
+     * success-manager roles have an account to live on. The customer never invited the user, so the account is
+     * not one of the user's own teams and must not be offered in Switch Account or switched into (leo4#1389).
+     *
+     * @return array<int, int>
+     */
+    public static function successManagerOnlyAccountIds(Users $user) : array
+    {
+        $accountIds = DB::table('iam_role_user')
+            ->join('iam_roles', 'iam_roles.id', '=', 'iam_role_user.iam_role_id')
+            ->where('iam_role_user.iam_user_id', $user->id)
+            ->groupBy('iam_role_user.iam_account_id')
+            ->havingRaw("bool_and(iam_roles.name like '%success-manager')")
+            ->pluck('iam_role_user.iam_account_id');
+
+        if($accountIds->isEmpty()) {
+            return [];
+        }
+
+        $ownedAccountIds = Accounts::withoutGlobalScopes()
+            ->whereIn('id', $accountIds)
+            ->where('iam_user_id', $user->id)
+            ->pluck('id');
+
+        return $accountIds->diff($ownedAccountIds)->map(fn($id) => (int) $id)->values()->all();
+    }
+
+    /**
+     * The accounts the user can switch into: every account they are a member of, except the customer accounts
+     * they are attached to only as a success manager.
+     *
+     * @param Users $user
+     * @return Collection
+     */
+    public static function switchableAccounts(Users $user, $filters = null) : Collection
+    {
+        $hiddenAccountIds = self::successManagerOnlyAccountIds($user);
+
+        $accounts = self::userAccounts($user, $filters);
+
+        if(!$hiddenAccountIds) {
+            return $accounts;
+        }
+
+        return $accounts
+            ->reject(fn($account) => in_array((int) $account->iam_account_id, $hiddenAccountIds, true))
+            ->values();
+    }
+
+    /**
      * This function creates the initial account for the given user
      *
      * @param Users $user
