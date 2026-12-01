@@ -74,7 +74,7 @@ class RolesService extends AbstractRolesService
         'monitoring-user', 'monitoring-manager',
         'partnership-user', 'partnership-manager',
         's3-user', 's3-manager',
-        'sales-person', 'sales-manager',
+        'sales-person', 'senior-sales-person', 'sales-team-lead', 'sales-manager',
         'stay-user',
         'support-user',
     ];
@@ -139,8 +139,13 @@ class RolesService extends AbstractRolesService
      * Removal: the companion role is intentionally left in place when the key role is removed (it may be held
      * for other reasons and there is no record of whether it was added automatically).
      */
+    //  senior-sales-person / sales-team-lead are the middle tiers between sales-person and sales-manager (CRM). Many
+    //  checks look for a role by name (e.g. UserHelper::has('sales-person') for opportunity auto assignment), so each
+    //  tier also gets the tiers below it. They do not get flow-manager: only sales-manager does.
     public const COMPANION_ROLES = [
         'sales-manager' => ['flow-manager'],
+        'senior-sales-person' => ['sales-person'],
+        'sales-team-lead' => ['sales-person', 'senior-sales-person'],
     ];
 
     /**
