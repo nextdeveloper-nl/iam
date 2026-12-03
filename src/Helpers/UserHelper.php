@@ -390,10 +390,18 @@ class UserHelper
                             ]);
                         }
                     }
-                } elseif (AccountUsers::withoutGlobalScopes()->where('iam_user_id', $user->id)->exists()) {
+                } elseif ($pending = AccountUsers::withoutGlobalScopes()
+                    ->where('iam_user_id', $user->id)
+                    ->orderBy('id', 'asc')
+                    ->first()) {
                     //  The user is only linked to accounts as a pending (inactive) team member, e.g. added from
-                    //  Team Members. We must NOT silently create a personal account for them; they get
-                    //  no current account until the invitation is accepted.
+                    //  Team Members. We must NOT silently create a personal account for them.
+                    //  Decision: on login the oldest pending membership is activated automatically, so the user
+                    //  is not left without a current account (null account used to cause 500s on
+                    //  /my/current-account and /partner-programs/me, e.g. userId 34199).
+                    $pending->update(['is_active' => 1]);
+
+                    $relation = $pending;
                 } else {
                     AccountsService::createInitialAccount($user);
 
