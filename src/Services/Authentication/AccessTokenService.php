@@ -11,6 +11,7 @@ use NextDeveloper\IAM\Database\Models\Users;
 use NextDeveloper\IAM\Database\OAuthModels\OauthAccessTokens;
 use NextDeveloper\IAM\Database\OAuthModels\OauthAuthCodes;
 use NextDeveloper\IAM\Database\OAuthModels\OauthClients;
+use NextDeveloper\IAM\Database\OAuthModels\OauthRefreshTokens;
 use NextDeveloper\IAM\Database\Scopes\AuthorizationScope;
 use NextDeveloper\IAM\Exceptions\OAuthExceptions;
 use NextDeveloper\IAM\Helpers\UserHelper;
@@ -129,16 +130,135 @@ class AccessTokenService
             $deleteKeys->forceDelete();
         }
 
-        $response = [
-            'access_token'  =>  $token->id,
+        return self::tokenResponse($token->id, $validUntilSeconds, $expiresAt, self::issueRefreshToken(
+            $user->id, $client->id, $token->id, $authCode['scopes'], (string) Str::uuid()
+        ), $authCode['scopes']);
+    }
+
+    /**
+     * Exchanges a refresh token for a new access token and the next refresh token (RFC 6749, 6; RFC 9700, 4.14).
+     *
+     * A refresh token works once. Presenting one that was already used means it may have been copied, so the whole
+     * family is revoked, together with the access tokens issued from it, and the user has to sign in again.
+     * The scope can only stay the same or narrow.
+     *
+     * @return array{access_token: string, token_type: string, expires_in: int, expires_at: string, refresh_token: string, scope: string}
+     * @throws OAuthExceptions
+     */
+    public static function refreshAccessToken(?string $refreshToken, string $clientId, ?string $scope = null) : array
+    {
+        if(!is_string($refreshToken) || $refreshToken === '')
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        $row = OauthRefreshTokens::where('token_hash', hash('sha256', $refreshToken))->first();
+
+        if(!$row || Str::lower($row->client_id) !== Str::lower($clientId))
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        if($row->revoked) {
+            self::revokeFamily($row->family_id);
+
+            throw OAuthExceptions::refreshTokenNotValid();
+        }
+
+        if(Carbon::parse($row->expires_at)->isPast())
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        $granted = json_decode($row->scopes, true) ?: [];
+        $requested = ($scope === null || trim($scope) === '') ? $granted : preg_split('/\s+/', trim($scope));
+
+        if(array_diff($requested, $granted))
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        $client = OauthClients::where('id', $row->client_id)->where('revoked', false)->first();
+        $user = Users::withoutGlobalScope(AuthorizationScope::class)->where('id', $row->user_id)->first();
+
+        if(!$client || !$user)
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        //  Spent only if nobody else spent it first, so two concurrent refreshes cannot both succeed.
+        $isSpent = OauthRefreshTokens::where('id', $row->id)->where('revoked', false)
+            ->update(['revoked' => true, 'updated_at' => Carbon::now()]);
+
+        if(!$isSpent)
+            throw OAuthExceptions::refreshTokenNotValid();
+
+        $old = OauthAccessTokens::where('id', $row->access_token_id)->first();
+
+        $validUntilSeconds = (int) config('iam.oauth.token_valid_until');
+        $expiresAt = Carbon::now()->addSeconds($validUntilSeconds);
+
+        $token = OauthAccessTokens::create([
+            'id'        =>  self::getUniqueAccessToken(),
+            'user_id'   =>  $user->id,
+            'client_id' =>  $client->id,
+            'scopes'    =>  json_encode(array_values($requested)),
+            'revoked'   =>  0,
+            'account_id'    =>  $old ? $old->account_id : null,
+
+            'user_agent'            =>  $old ? $old->user_agent : null,
+            'ip_address'            =>  $old ? $old->ip_address : null,
+            'device_fingerprint'    =>  $old ? $old->device_fingerprint : null,
+            'platform'              =>  $old ? $old->platform : null,
+            'language'              =>  $old ? $old->language : null,
+            'timezone_offset'       =>  $old ? $old->timezone_offset : null,
+            'screen_color_depth'    =>  $old ? $old->screen_color_depth : null,
+
+            'created_at'    =>  Carbon::now()->toDateTimeString(),
+            'updated_at'    =>  Carbon::now()->toDateTimeString(),
+            'expires_at'    =>  $expiresAt->toDateTimeString()
+        ]);
+
+        //  The access token this refresh token came with is replaced.
+        if($old)
+            $old->delete();
+
+        return self::tokenResponse($token->id, $validUntilSeconds, $expiresAt, self::issueRefreshToken(
+            $user->id, $client->id, $token->id, json_encode(array_values($requested)), $row->family_id
+        ), json_encode(array_values($requested)));
+    }
+
+    private static function tokenResponse(string $accessToken, int $validUntilSeconds, Carbon $expiresAt, string $refreshToken, $scopes) : array
+    {
+        $scopes = is_string($scopes) ? json_decode($scopes, true) : $scopes;
+
+        return [
+            'access_token'  =>  $accessToken,
             'token_type'    =>  'Bearer',
             'expires_in'    =>  $validUntilSeconds,
             'expires_at'    =>  $expiresAt->toIso8601String(),
-            'refresh_token' =>  'not-implemented-yet',
-            'scope' =>  ''
+            'refresh_token' =>  $refreshToken,
+            'scope' =>  implode(' ', is_array($scopes) ? $scopes : [])
         ];
+    }
 
-        return $response;
+    private static function issueRefreshToken($userId, $clientId, string $accessTokenId, $scopes, string $familyId) : string
+    {
+        $plain = bin2hex(random_bytes(32));
+
+        OauthRefreshTokens::create([
+            'id'                =>  (string) Str::uuid(),
+            'token_hash'        =>  hash('sha256', $plain),
+            'family_id'         =>  $familyId,
+            'user_id'           =>  $userId,
+            'client_id'         =>  $clientId,
+            'access_token_id'   =>  $accessTokenId,
+            'scopes'            =>  is_string($scopes) && $scopes !== '' ? $scopes : '[]',
+            'revoked'           =>  false,
+            'expires_at'        =>  Carbon::now()->addSeconds((int) config('iam.oauth.refresh_token_valid_until'))->toDateTimeString(),
+            'created_at'        =>  Carbon::now()->toDateTimeString(),
+            'updated_at'        =>  Carbon::now()->toDateTimeString(),
+        ]);
+
+        return $plain;
+    }
+
+    private static function revokeFamily(string $familyId) : void
+    {
+        $rows = OauthRefreshTokens::where('family_id', $familyId)->get();
+
+        OauthAccessTokens::whereIn('id', $rows->pluck('access_token_id')->filter()->all())->delete();
+        OauthRefreshTokens::where('family_id', $familyId)->update(['revoked' => true, 'updated_at' => Carbon::now()]);
     }
 
     /**

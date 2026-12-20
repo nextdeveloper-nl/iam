@@ -36,6 +36,13 @@ class OAuthExceptions extends \Exception
         return new static($errorMessage, 3, $previous);
     }
 
+    public static function refreshTokenNotValid($hint = null, ?Throwable $previous = null) {
+        $errorMessage = I18n::t('The refresh token is not valid. It may have expired, been used already or been ' .
+            'revoked. Please sign in again.');
+
+        return new static($errorMessage, 3, $previous);
+    }
+
     public static function userNotFound($hint = null, ?Throwable $previous = null) {
         $errorMessage = I18n::t('Cannot find the user you are asking for. Please make sure that you are providing ' .
             'correct username. If you are using email login, and you believe that your account is registered, then ' .

@@ -11,11 +11,13 @@ return [
         PASSWORD_DEFAULT
     ],
     'oauth' =>  [
-        //  Default is valid for 180 days
-        'token_valid_until' =>  env('IAM_TOKEN_VALID_UNTIL_INSTANT', 60 * 60 * 24 * 30 * 6),
+        //  Default is valid for 15 days
+        'token_valid_until' =>  env('IAM_TOKEN_VALID_UNTIL_INSTANT', 60 * 60 * 24 * 15),
         //  Every token records expires_at, but requests are only refused after it when this is on.
-        //  Off by default, because tokens issued so far were never held to their expiry.
-        'enforce_token_expiry' => env('IAM_ENFORCE_TOKEN_EXPIRY', false),
+        //  On by default: a token past its expires_at is refused.
+        //  A refresh token is valid for 30 days and is replaced each time it is used.
+        'refresh_token_valid_until' => env('IAM_REFRESH_TOKEN_VALID_UNTIL_INSTANT', 60 * 60 * 24 * 30),
+        'enforce_token_expiry' => env('IAM_ENFORCE_TOKEN_EXPIRY', true),
 
         //  The browser-facing sign-in steps of /iam/authentication/oauth (session, login-mechanisms, fingerprint,
         //  send-otp-email, validation-status, validate-*, auth-code). The auth app (auth-v2.1) runs the sign-in itself
