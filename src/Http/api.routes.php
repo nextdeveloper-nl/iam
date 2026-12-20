@@ -7,10 +7,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'Accounts\AccountsController@index');
                 Route::get('/actions', 'Accounts\AccountsController@getActions');
 
-                Route::get('{iam_accounts}/tags ', 'Accounts\AccountsController@tags');
-                Route::post('{iam_accounts}/tags ', 'Accounts\AccountsController@saveTags');
-                Route::get('{iam_accounts}/addresses ', 'Accounts\AccountsController@addresses');
-                Route::post('{iam_accounts}/addresses ', 'Accounts\AccountsController@saveAddresses');
+                Route::get('{iam_accounts}/tags', 'Accounts\AccountsController@tags');
+                Route::post('{iam_accounts}/tags', 'Accounts\AccountsController@saveTags');
+                Route::get('{iam_accounts}/addresses', 'Accounts\AccountsController@addresses');
+                Route::post('{iam_accounts}/addresses', 'Accounts\AccountsController@saveAddresses');
 
                 Route::get('/{iam_accounts}/{subObjects}', 'Accounts\AccountsController@relatedObjects');
                 Route::get('/{iam_accounts}', 'Accounts\AccountsController@show');
@@ -28,10 +28,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'Users\UsersController@index');
                 Route::get('/actions', 'Users\UsersController@getActions');
 
-                Route::get('{iam_users}/tags ', 'Users\UsersController@tags');
-                Route::post('{iam_users}/tags ', 'Users\UsersController@saveTags');
-                Route::get('{iam_users}/addresses ', 'Users\UsersController@addresses');
-                Route::post('{iam_users}/addresses ', 'Users\UsersController@saveAddresses');
+                Route::get('{iam_users}/tags', 'Users\UsersController@tags');
+                Route::post('{iam_users}/tags', 'Users\UsersController@saveTags');
+                Route::get('{iam_users}/addresses', 'Users\UsersController@addresses');
+                Route::post('{iam_users}/addresses', 'Users\UsersController@saveAddresses');
 
                 Route::get('/{iam_users}/{subObjects}', 'Users\UsersController@relatedObjects');
                 Route::get('/{iam_users}', 'Users\UsersController@show');
@@ -52,10 +52,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'AccountTypes\AccountTypesController@index');
                 Route::get('/actions', 'AccountTypes\AccountTypesController@getActions');
 
-                Route::get('{iam_account_types}/tags ', 'AccountTypes\AccountTypesController@tags');
-                Route::post('{iam_account_types}/tags ', 'AccountTypes\AccountTypesController@saveTags');
-                Route::get('{iam_account_types}/addresses ', 'AccountTypes\AccountTypesController@addresses');
-                Route::post('{iam_account_types}/addresses ', 'AccountTypes\AccountTypesController@saveAddresses');
+                Route::get('{iam_account_types}/tags', 'AccountTypes\AccountTypesController@tags');
+                Route::post('{iam_account_types}/tags', 'AccountTypes\AccountTypesController@saveTags');
+                Route::get('{iam_account_types}/addresses', 'AccountTypes\AccountTypesController@addresses');
+                Route::post('{iam_account_types}/addresses', 'AccountTypes\AccountTypesController@saveAddresses');
 
                 Route::get('/{iam_account_types}/{subObjects}', 'AccountTypes\AccountTypesController@relatedObjects');
                 Route::get('/{iam_account_types}', 'AccountTypes\AccountTypesController@show');
@@ -73,10 +73,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'BackendDirectories\BackendDirectoriesController@index');
                 Route::get('/actions', 'BackendDirectories\BackendDirectoriesController@getActions');
 
-                Route::get('{iam_backend_directories}/tags ', 'BackendDirectories\BackendDirectoriesController@tags');
-                Route::post('{iam_backend_directories}/tags ', 'BackendDirectories\BackendDirectoriesController@saveTags');
-                Route::get('{iam_backend_directories}/addresses ', 'BackendDirectories\BackendDirectoriesController@addresses');
-                Route::post('{iam_backend_directories}/addresses ', 'BackendDirectories\BackendDirectoriesController@saveAddresses');
+                Route::get('{iam_backend_directories}/tags', 'BackendDirectories\BackendDirectoriesController@tags');
+                Route::post('{iam_backend_directories}/tags', 'BackendDirectories\BackendDirectoriesController@saveTags');
+                Route::get('{iam_backend_directories}/addresses', 'BackendDirectories\BackendDirectoriesController@addresses');
+                Route::post('{iam_backend_directories}/addresses', 'BackendDirectories\BackendDirectoriesController@saveAddresses');
 
                 Route::get('/{iam_backend_directories}/{subObjects}', 'BackendDirectories\BackendDirectoriesController@relatedObjects');
                 Route::get('/{iam_backend_directories}', 'BackendDirectories\BackendDirectoriesController@show');
@@ -94,10 +94,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'RolePermissions\RolePermissionsController@index');
                 Route::get('/actions', 'RolePermissions\RolePermissionsController@getActions');
 
-                Route::get('{iam_role_permission}/tags ', 'RolePermissions\RolePermissionsController@tags');
-                Route::post('{iam_role_permission}/tags ', 'RolePermissions\RolePermissionsController@saveTags');
-                Route::get('{iam_role_permission}/addresses ', 'RolePermissions\RolePermissionsController@addresses');
-                Route::post('{iam_role_permission}/addresses ', 'RolePermissions\RolePermissionsController@saveAddresses');
+                Route::get('{iam_role_permission}/tags', 'RolePermissions\RolePermissionsController@tags');
+                Route::post('{iam_role_permission}/tags', 'RolePermissions\RolePermissionsController@saveTags');
+                Route::get('{iam_role_permission}/addresses', 'RolePermissions\RolePermissionsController@addresses');
+                Route::post('{iam_role_permission}/addresses', 'RolePermissions\RolePermissionsController@saveAddresses');
 
                 Route::get('/{iam_role_permission}/{subObjects}', 'RolePermissions\RolePermissionsController@relatedObjects');
                 Route::get('/{iam_role_permission}', 'RolePermissions\RolePermissionsController@show');
@@ -115,10 +115,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'LoginLogs\LoginLogsController@index');
                 Route::get('/actions', 'LoginLogs\LoginLogsController@getActions');
 
-                Route::get('{iam_login_logs}/tags ', 'LoginLogs\LoginLogsController@tags');
-                Route::post('{iam_login_logs}/tags ', 'LoginLogs\LoginLogsController@saveTags');
-                Route::get('{iam_login_logs}/addresses ', 'LoginLogs\LoginLogsController@addresses');
-                Route::post('{iam_login_logs}/addresses ', 'LoginLogs\LoginLogsController@saveAddresses');
+                Route::get('{iam_login_logs}/tags', 'LoginLogs\LoginLogsController@tags');
+                Route::post('{iam_login_logs}/tags', 'LoginLogs\LoginLogsController@saveTags');
+                Route::get('{iam_login_logs}/addresses', 'LoginLogs\LoginLogsController@addresses');
+                Route::post('{iam_login_logs}/addresses', 'LoginLogs\LoginLogsController@saveAddresses');
 
                 Route::get('/{iam_login_logs}/{subObjects}', 'LoginLogs\LoginLogsController@relatedObjects');
                 Route::get('/{iam_login_logs}', 'LoginLogs\LoginLogsController@show');
@@ -136,10 +136,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'AccountUsers\AccountUsersController@index');
                 Route::get('/actions', 'AccountUsers\AccountUsersController@getActions');
 
-                Route::get('{iam_account_user}/tags ', 'AccountUsers\AccountUsersController@tags');
-                Route::post('{iam_account_user}/tags ', 'AccountUsers\AccountUsersController@saveTags');
-                Route::get('{iam_account_user}/addresses ', 'AccountUsers\AccountUsersController@addresses');
-                Route::post('{iam_account_user}/addresses ', 'AccountUsers\AccountUsersController@saveAddresses');
+                Route::get('{iam_account_user}/tags', 'AccountUsers\AccountUsersController@tags');
+                Route::post('{iam_account_user}/tags', 'AccountUsers\AccountUsersController@saveTags');
+                Route::get('{iam_account_user}/addresses', 'AccountUsers\AccountUsersController@addresses');
+                Route::post('{iam_account_user}/addresses', 'AccountUsers\AccountUsersController@saveAddresses');
 
                 Route::get('/{iam_account_user}/{subObjects}', 'AccountUsers\AccountUsersController@relatedObjects');
                 Route::get('/{iam_account_user}', 'AccountUsers\AccountUsersController@show');
@@ -157,10 +157,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'LoginMechanisms\LoginMechanismsController@index');
                 Route::get('/actions', 'LoginMechanisms\LoginMechanismsController@getActions');
 
-                Route::get('{iam_login_mechanisms}/tags ', 'LoginMechanisms\LoginMechanismsController@tags');
-                Route::post('{iam_login_mechanisms}/tags ', 'LoginMechanisms\LoginMechanismsController@saveTags');
-                Route::get('{iam_login_mechanisms}/addresses ', 'LoginMechanisms\LoginMechanismsController@addresses');
-                Route::post('{iam_login_mechanisms}/addresses ', 'LoginMechanisms\LoginMechanismsController@saveAddresses');
+                Route::get('{iam_login_mechanisms}/tags', 'LoginMechanisms\LoginMechanismsController@tags');
+                Route::post('{iam_login_mechanisms}/tags', 'LoginMechanisms\LoginMechanismsController@saveTags');
+                Route::get('{iam_login_mechanisms}/addresses', 'LoginMechanisms\LoginMechanismsController@addresses');
+                Route::post('{iam_login_mechanisms}/addresses', 'LoginMechanisms\LoginMechanismsController@saveAddresses');
 
                 Route::get('/{iam_login_mechanisms}/{subObjects}', 'LoginMechanisms\LoginMechanismsController@relatedObjects');
                 Route::get('/{iam_login_mechanisms}', 'LoginMechanisms\LoginMechanismsController@show');
@@ -178,10 +178,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'RoleUsers\RoleUsersController@index');
                 Route::get('/actions', 'RoleUsers\RoleUsersController@getActions');
 
-                Route::get('{iam_role_user}/tags ', 'RoleUsers\RoleUsersController@tags');
-                Route::post('{iam_role_user}/tags ', 'RoleUsers\RoleUsersController@saveTags');
-                Route::get('{iam_role_user}/addresses ', 'RoleUsers\RoleUsersController@addresses');
-                Route::post('{iam_role_user}/addresses ', 'RoleUsers\RoleUsersController@saveAddresses');
+                Route::get('{iam_role_user}/tags', 'RoleUsers\RoleUsersController@tags');
+                Route::post('{iam_role_user}/tags', 'RoleUsers\RoleUsersController@saveTags');
+                Route::get('{iam_role_user}/addresses', 'RoleUsers\RoleUsersController@addresses');
+                Route::post('{iam_role_user}/addresses', 'RoleUsers\RoleUsersController@saveAddresses');
 
                 Route::get('/{iam_role_user}/{subObjects}', 'RoleUsers\RoleUsersController@relatedObjects');
                 Route::get('/{iam_role_user}', 'RoleUsers\RoleUsersController@show');
@@ -199,10 +199,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'Permissions\PermissionsController@index');
                 Route::get('/actions', 'Permissions\PermissionsController@getActions');
 
-                Route::get('{iam_permissions}/tags ', 'Permissions\PermissionsController@tags');
-                Route::post('{iam_permissions}/tags ', 'Permissions\PermissionsController@saveTags');
-                Route::get('{iam_permissions}/addresses ', 'Permissions\PermissionsController@addresses');
-                Route::post('{iam_permissions}/addresses ', 'Permissions\PermissionsController@saveAddresses');
+                Route::get('{iam_permissions}/tags', 'Permissions\PermissionsController@tags');
+                Route::post('{iam_permissions}/tags', 'Permissions\PermissionsController@saveTags');
+                Route::get('{iam_permissions}/addresses', 'Permissions\PermissionsController@addresses');
+                Route::post('{iam_permissions}/addresses', 'Permissions\PermissionsController@saveAddresses');
 
                 Route::get('/{iam_permissions}/{subObjects}', 'Permissions\PermissionsController@relatedObjects');
                 Route::get('/{iam_permissions}', 'Permissions\PermissionsController@show');
@@ -220,10 +220,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'Roles\RolesController@index');
                 Route::get('/actions', 'Roles\RolesController@getActions');
 
-                Route::get('{iam_roles}/tags ', 'Roles\RolesController@tags');
-                Route::post('{iam_roles}/tags ', 'Roles\RolesController@saveTags');
-                Route::get('{iam_roles}/addresses ', 'Roles\RolesController@addresses');
-                Route::post('{iam_roles}/addresses ', 'Roles\RolesController@saveAddresses');
+                Route::get('{iam_roles}/tags', 'Roles\RolesController@tags');
+                Route::post('{iam_roles}/tags', 'Roles\RolesController@saveTags');
+                Route::get('{iam_roles}/addresses', 'Roles\RolesController@addresses');
+                Route::post('{iam_roles}/addresses', 'Roles\RolesController@saveAddresses');
 
                 Route::get('/{iam_roles}/{subObjects}', 'Roles\RolesController@relatedObjects');
                 Route::get('/{iam_roles}', 'Roles\RolesController@show');
@@ -241,10 +241,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'SshPublicKeys\SshPublicKeysController@index');
                 Route::get('/actions', 'SshPublicKeys\SshPublicKeysController@getActions');
 
-                Route::get('{iam_ssh_public_keys}/tags ', 'SshPublicKeys\SshPublicKeysController@tags');
-                Route::post('{iam_ssh_public_keys}/tags ', 'SshPublicKeys\SshPublicKeysController@saveTags');
-                Route::get('{iam_ssh_public_keys}/addresses ', 'SshPublicKeys\SshPublicKeysController@addresses');
-                Route::post('{iam_ssh_public_keys}/addresses ', 'SshPublicKeys\SshPublicKeysController@saveAddresses');
+                Route::get('{iam_ssh_public_keys}/tags', 'SshPublicKeys\SshPublicKeysController@tags');
+                Route::post('{iam_ssh_public_keys}/tags', 'SshPublicKeys\SshPublicKeysController@saveTags');
+                Route::get('{iam_ssh_public_keys}/addresses', 'SshPublicKeys\SshPublicKeysController@addresses');
+                Route::post('{iam_ssh_public_keys}/addresses', 'SshPublicKeys\SshPublicKeysController@saveAddresses');
 
                 Route::get('/{iam_ssh_public_keys}/{subObjects}', 'SshPublicKeys\SshPublicKeysController@relatedObjects');
                 Route::get('/{iam_ssh_public_keys}', 'SshPublicKeys\SshPublicKeysController@show');
@@ -262,10 +262,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'SshPublicKeyEvents\SshPublicKeyEventsController@index');
                 Route::get('/actions', 'SshPublicKeyEvents\SshPublicKeyEventsController@getActions');
 
-                Route::get('{iam_ssh_public_key_events}/tags ', 'SshPublicKeyEvents\SshPublicKeyEventsController@tags');
-                Route::post('{iam_ssh_public_key_events}/tags ', 'SshPublicKeyEvents\SshPublicKeyEventsController@saveTags');
-                Route::get('{iam_ssh_public_key_events}/addresses ', 'SshPublicKeyEvents\SshPublicKeyEventsController@addresses');
-                Route::post('{iam_ssh_public_key_events}/addresses ', 'SshPublicKeyEvents\SshPublicKeyEventsController@saveAddresses');
+                Route::get('{iam_ssh_public_key_events}/tags', 'SshPublicKeyEvents\SshPublicKeyEventsController@tags');
+                Route::post('{iam_ssh_public_key_events}/tags', 'SshPublicKeyEvents\SshPublicKeyEventsController@saveTags');
+                Route::get('{iam_ssh_public_key_events}/addresses', 'SshPublicKeyEvents\SshPublicKeyEventsController@addresses');
+                Route::post('{iam_ssh_public_key_events}/addresses', 'SshPublicKeyEvents\SshPublicKeyEventsController@saveAddresses');
 
                 Route::get('/{iam_ssh_public_key_events}/{subObjects}', 'SshPublicKeyEvents\SshPublicKeyEventsController@relatedObjects');
                 Route::get('/{iam_ssh_public_key_events}', 'SshPublicKeyEvents\SshPublicKeyEventsController@show');
@@ -283,10 +283,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'AccountUsersPerspective\AccountUsersPerspectiveController@index');
                 Route::get('/actions', 'AccountUsersPerspective\AccountUsersPerspectiveController@getActions');
 
-                Route::get('{iam_account_users_perspective}/tags ', 'AccountUsersPerspective\AccountUsersPerspectiveController@tags');
-                Route::post('{iam_account_users_perspective}/tags ', 'AccountUsersPerspective\AccountUsersPerspectiveController@saveTags');
-                Route::get('{iam_account_users_perspective}/addresses ', 'AccountUsersPerspective\AccountUsersPerspectiveController@addresses');
-                Route::post('{iam_account_users_perspective}/addresses ', 'AccountUsersPerspective\AccountUsersPerspectiveController@saveAddresses');
+                Route::get('{iam_account_users_perspective}/tags', 'AccountUsersPerspective\AccountUsersPerspectiveController@tags');
+                Route::post('{iam_account_users_perspective}/tags', 'AccountUsersPerspective\AccountUsersPerspectiveController@saveTags');
+                Route::get('{iam_account_users_perspective}/addresses', 'AccountUsersPerspective\AccountUsersPerspectiveController@addresses');
+                Route::post('{iam_account_users_perspective}/addresses', 'AccountUsersPerspective\AccountUsersPerspectiveController@saveAddresses');
 
                 Route::get('/{iam_account_users_perspective}/{subObjects}', 'AccountUsersPerspective\AccountUsersPerspectiveController@relatedObjects');
                 Route::get('/{iam_account_users_perspective}', 'AccountUsersPerspective\AccountUsersPerspectiveController@show');
@@ -304,10 +304,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'UserAccounts\UserAccountsController@index');
                 Route::get('/actions', 'UserAccounts\UserAccountsController@getActions');
 
-                Route::get('{iam_user_accounts}/tags ', 'UserAccounts\UserAccountsController@tags');
-                Route::post('{iam_user_accounts}/tags ', 'UserAccounts\UserAccountsController@saveTags');
-                Route::get('{iam_user_accounts}/addresses ', 'UserAccounts\UserAccountsController@addresses');
-                Route::post('{iam_user_accounts}/addresses ', 'UserAccounts\UserAccountsController@saveAddresses');
+                Route::get('{iam_user_accounts}/tags', 'UserAccounts\UserAccountsController@tags');
+                Route::post('{iam_user_accounts}/tags', 'UserAccounts\UserAccountsController@saveTags');
+                Route::get('{iam_user_accounts}/addresses', 'UserAccounts\UserAccountsController@addresses');
+                Route::post('{iam_user_accounts}/addresses', 'UserAccounts\UserAccountsController@saveAddresses');
 
                 Route::get('/{iam_user_accounts}/{subObjects}', 'UserAccounts\UserAccountsController@relatedObjects');
                 Route::get('/{iam_user_accounts}', 'UserAccounts\UserAccountsController@show');
@@ -325,10 +325,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'UserRoles\UserRolesController@index');
                 Route::get('/actions', 'UserRoles\UserRolesController@getActions');
 
-                Route::get('{iam_user_roles}/tags ', 'UserRoles\UserRolesController@tags');
-                Route::post('{iam_user_roles}/tags ', 'UserRoles\UserRolesController@saveTags');
-                Route::get('{iam_user_roles}/addresses ', 'UserRoles\UserRolesController@addresses');
-                Route::post('{iam_user_roles}/addresses ', 'UserRoles\UserRolesController@saveAddresses');
+                Route::get('{iam_user_roles}/tags', 'UserRoles\UserRolesController@tags');
+                Route::post('{iam_user_roles}/tags', 'UserRoles\UserRolesController@saveTags');
+                Route::get('{iam_user_roles}/addresses', 'UserRoles\UserRolesController@addresses');
+                Route::post('{iam_user_roles}/addresses', 'UserRoles\UserRolesController@saveAddresses');
 
                 Route::get('/{iam_user_roles}/{subObjects}', 'UserRoles\UserRolesController@relatedObjects');
                 Route::get('/{iam_user_roles}', 'UserRoles\UserRolesController@show');
@@ -346,10 +346,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'AccountsPerspective\AccountsPerspectiveController@index');
                 Route::get('/actions', 'AccountsPerspective\AccountsPerspectiveController@getActions');
 
-                Route::get('{iam_accounts_perspective}/tags ', 'AccountsPerspective\AccountsPerspectiveController@tags');
-                Route::post('{iam_accounts_perspective}/tags ', 'AccountsPerspective\AccountsPerspectiveController@saveTags');
-                Route::get('{iam_accounts_perspective}/addresses ', 'AccountsPerspective\AccountsPerspectiveController@addresses');
-                Route::post('{iam_accounts_perspective}/addresses ', 'AccountsPerspective\AccountsPerspectiveController@saveAddresses');
+                Route::get('{iam_accounts_perspective}/tags', 'AccountsPerspective\AccountsPerspectiveController@tags');
+                Route::post('{iam_accounts_perspective}/tags', 'AccountsPerspective\AccountsPerspectiveController@saveTags');
+                Route::get('{iam_accounts_perspective}/addresses', 'AccountsPerspective\AccountsPerspectiveController@addresses');
+                Route::post('{iam_accounts_perspective}/addresses', 'AccountsPerspective\AccountsPerspectiveController@saveAddresses');
 
                 Route::get('/{iam_accounts_perspective}/{subObjects}', 'AccountsPerspective\AccountsPerspectiveController@relatedObjects');
                 Route::get('/{iam_accounts_perspective}', 'AccountsPerspective\AccountsPerspectiveController@show');
@@ -367,10 +367,10 @@ Route::prefix('iam')->group(
                 Route::get('/', 'UsersPerspective\UsersPerspectiveController@index');
                 Route::get('/actions', 'UsersPerspective\UsersPerspectiveController@getActions');
 
-                Route::get('{iam_users_perspective}/tags ', 'UsersPerspective\UsersPerspectiveController@tags');
-                Route::post('{iam_users_perspective}/tags ', 'UsersPerspective\UsersPerspectiveController@saveTags');
-                Route::get('{iam_users_perspective}/addresses ', 'UsersPerspective\UsersPerspectiveController@addresses');
-                Route::post('{iam_users_perspective}/addresses ', 'UsersPerspective\UsersPerspectiveController@saveAddresses');
+                Route::get('{iam_users_perspective}/tags', 'UsersPerspective\UsersPerspectiveController@tags');
+                Route::post('{iam_users_perspective}/tags', 'UsersPerspective\UsersPerspectiveController@saveTags');
+                Route::get('{iam_users_perspective}/addresses', 'UsersPerspective\UsersPerspectiveController@addresses');
+                Route::post('{iam_users_perspective}/addresses', 'UsersPerspective\UsersPerspectiveController@saveAddresses');
 
                 Route::get('/{iam_users_perspective}/{subObjects}', 'UsersPerspective\UsersPerspectiveController@relatedObjects');
                 Route::get('/{iam_users_perspective}', 'UsersPerspective\UsersPerspectiveController@show');
