@@ -360,10 +360,7 @@ class UserHelper
                 return $current;
 
             //  We are checking about the relation
-            $relation = AccountUsers::withoutGlobalScope(AuthorizationScope::class)
-                ->where('iam_user_id', $user->id)
-                ->where('is_active', 1)
-                ->first();
+            $relation = self::activeAccountRelation($user->id);
 
             //  If we don't have relation it means that we dont have current account information
             //  that is why we are creating the relation
@@ -405,9 +402,7 @@ class UserHelper
                 } else {
                     AccountsService::createInitialAccount($user);
 
-                    $relation = AccountUsers::where('iam_user_id', $user->id)
-                        ->where('is_active', 1)
-                        ->first();
+                    $relation = self::activeAccountRelation($user->id);
                 }
             }
         } else
@@ -422,6 +417,23 @@ class UserHelper
         self::$account = $current;
 
         return $current;
+    }
+
+    /**
+     * The membership row that marks the user's current account.
+     *
+     * switchAccountTo() leaves exactly one active row, but some code paths add an active membership without
+     * turning the others off, so a user can have several. Without an order the database may return any of them,
+     * and the current account then changes from one request to the next. The oldest active row wins: it is the
+     * one the user had before a membership was added for them.
+     */
+    public static function activeAccountRelation(int $userId): ?AccountUsers
+    {
+        return AccountUsers::withoutGlobalScope(AuthorizationScope::class)
+            ->where('iam_user_id', $userId)
+            ->where('is_active', 1)
+            ->orderBy('id')
+            ->first();
     }
 
     /**
@@ -1012,10 +1024,7 @@ class UserHelper
         // argument entirely. When an account-scoped token is active, that would return the
         // token owner's account instead of the leo owner's account. Query directly to avoid
         // the cache.
-        $relation = AccountUsers::withoutGlobalScope(AuthorizationScope::class)
-            ->where('iam_user_id', $leoOwner->id)
-            ->where('is_active', 1)
-            ->first();
+        $relation = self::activeAccountRelation($leoOwner->id);
 
         return Accounts::withoutGlobalScope(AuthorizationScope::class)
             ->where('id', $relation->iam_account_id)
