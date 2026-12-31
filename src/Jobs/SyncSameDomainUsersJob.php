@@ -33,6 +33,10 @@ class SyncSameDomainUsersJob implements ShouldQueue
         // Every domain of the account counts (leo4#1255), not only the primary one
         $domains = \NextDeveloper\IAM\Services\AccountDomainsService::forAccount($this->account);
 
+        // A domain claimed but not yet verified with DNS (validation_expires_at set, leo4#1661) does not let users
+        // join: anyone can claim a domain nobody owned, only verification proves it belongs to the account
+        $domains = $domains->filter(fn ($domain) => empty($domain->validation_expires_at))->values();
+
         if ($domains->isEmpty()) {
             return;
         }
